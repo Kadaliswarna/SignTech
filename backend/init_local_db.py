@@ -49,6 +49,15 @@ def main() -> None:
             conn.execute(clean_sql((ROOT / "schema.sql").read_text(encoding="utf-8")))
             print("Applied schema.sql")
 
+        # Seed a local admin account before migrations that reference it (e.g. 012 announcements)
+        admin_hash = bcrypt.hashpw(b"DemoAdmin123!", bcrypt.gensalt()).decode()
+        conn.execute(
+            """insert into users (id, full_name, email, password_hash, role, location, is_demo)
+               values ('00000000-0000-4000-8000-000000000096'::uuid, 'Demo Admin', 'admin@signteach.example', %s, 'institution'::user_role, 'Bengaluru, Karnataka', true)
+               on conflict (email) do nothing""",
+            (admin_hash,),
+        )
+
         migrations = sorted((ROOT / "migrations").glob("*.sql"))
         has_institution_profiles = bool(
             conn.execute(
@@ -77,14 +86,6 @@ def main() -> None:
             conn.execute("insert into _schema_migrations (filename) values (%s) on conflict do nothing", (mig.name,))
             print(f"Applied {mig.name}")
 
-        # Seed a local admin account matching ADMIN_EMAILS for testing /admin
-        admin_hash = bcrypt.hashpw(b"DemoAdmin123!", bcrypt.gensalt()).decode()
-        conn.execute(
-            """insert into users (id, full_name, email, password_hash, role, location, is_demo)
-               values ('00000000-0000-4000-8000-000000000096'::uuid, 'Demo Admin', 'admin@signteach.example', %s, 'institution'::user_role, 'Bengaluru, Karnataka', true)
-               on conflict (email) do nothing""",
-            (admin_hash,),
-        )
         print("Database initialization complete.")
 
 
