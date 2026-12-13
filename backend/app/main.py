@@ -470,12 +470,7 @@ def educator_portal(user: dict = Depends(require_role("educator"))):
             (uid,),
         ).fetchall()
 
-        apps = conn.execute(
-            """select a.status::text as status, j.title, a.created_at
-               from applications a join jobs j on j.id = a.job_id
-               where a.educator_id = %s order by a.created_at desc limit 5""",
-            (uid,),
-        ).fetchall()
+        apps = []
 
     now = _dt.datetime.now(_dt.timezone.utc)
     upcoming_classes = [
