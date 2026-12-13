@@ -4,7 +4,8 @@ const express = require("express");
 const { ethers } = require("ethers");
 
 const RPC_URL = process.env.HARDHAT_RPC_URL || "http://127.0.0.1:8545";
-const PORT = Number(process.env.CHAIN_BRIDGE_PORT || 8546);
+const PORT = Number(process.env.PORT || process.env.CHAIN_BRIDGE_PORT || 8546);
+const HOST = process.env.BRIDGE_HOST || (process.env.RAILWAY_ENVIRONMENT ? "::" : "127.0.0.1");
 const DEPLOYED_PATH = path.join(__dirname, "deployed.json");
 
 function loadContracts(signerOrProvider) {
@@ -156,6 +157,6 @@ app.post("/escrow/release", async (req, res) => {
   }
 });
 
-app.listen(PORT, "127.0.0.1", () => {
-  console.log(`SignTeach chain bridge listening on http://127.0.0.1:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`SignTeach chain bridge listening on http://${HOST}:${PORT}`);
 });

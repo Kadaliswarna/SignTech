@@ -37,6 +37,11 @@ def clean_sql(sql: str) -> str:
 
 def main() -> None:
     with psycopg.connect(DB_URL, autocommit=True) as conn:
+        conn.execute(
+            "create table if not exists _schema_migrations (filename text primary key, applied_at timestamptz default now())"
+        )
+        applied = {r[0] for r in conn.execute("select filename from _schema_migrations").fetchall()}
+
         exists = conn.execute(
             "select 1 from information_schema.tables where table_schema='public' and table_name='users'"
         ).fetchone()
@@ -46,10 +51,14 @@ def main() -> None:
 
         migrations = sorted((ROOT / "migrations").glob("*.sql"))
         for mig in migrations:
+            if mig.name in applied:
+                continue
             if mig.name == "002_storage.sql":
                 if conn.execute("select 1 from information_schema.tables where table_schema='public' and table_name='files'").fetchone():
+                    conn.execute("insert into _schema_migrations (filename) values (%s) on conflict do nothing", (mig.name,))
                     continue
             conn.execute(clean_sql(mig.read_text(encoding="utf-8")))
+            conn.execute("insert into _schema_migrations (filename) values (%s) on conflict do nothing", (mig.name,))
             print(f"Applied {mig.name}")
 
         # Seed a local admin account matching ADMIN_EMAILS for testing /admin

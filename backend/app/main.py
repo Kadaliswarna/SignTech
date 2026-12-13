@@ -26,8 +26,14 @@ async def lifespan(_):
 
 
 app = FastAPI(title="SignTeach API", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=[FRONTEND_ORIGIN],
+_allowed_origins = [o.strip().rstrip("/") for o in FRONTEND_ORIGIN.split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=_allowed_origins,
                    allow_methods=["*"], allow_headers=["*"])
+
+
+@app.get("/health")
+def api_health():
+    return {"ok": True, "service": "signteach-api"}
 
 
 @app.middleware("http")

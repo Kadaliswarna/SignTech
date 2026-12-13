@@ -24,5 +24,6 @@ contracts/cache/
 # Logs & tool metadata
 *.log
 .oxcode-memory/
+.railway/
 .DS_Store
 Thumbs.db
