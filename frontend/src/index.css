@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  html.a11y-large {
+    font-size: 18px;
+  }
+  html.a11y-contrast body {
+    @apply text-black;
+  }
+  html.a11y-contrast .card {
+    @apply border-navy/40 shadow-md;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-semibold transition focus:outline-none focus:ring-4 focus:ring-lavender-600/40;
+  }
+  .btn-primary {
+    @apply btn bg-teal text-white hover:bg-teal-600 shadow-sm;
+  }
+  .btn-outline {
+    @apply btn border border-navy/20 bg-white text-navy hover:border-navy/45 shadow-sm;
+  }
+  .card {
+    @apply rounded-2xl border border-navy/10 bg-white p-6 shadow-sm;
+  }
+  .input {
+    @apply w-full rounded-xl border border-navy/20 bg-white px-3.5 py-2.5 text-navy focus:border-teal focus:outline-none focus:ring-4 focus:ring-teal/20;
+  }
+}

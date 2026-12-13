@@ -1,0 +1,10 @@
+{
+  "name": "signteach-local-pg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-socket": "^0.3.3"
+  }
+}

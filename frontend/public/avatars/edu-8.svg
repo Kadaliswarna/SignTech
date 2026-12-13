@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Portrait of Elena Martinez">
+  <defs>
+    <linearGradient id="bg8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DDF4F1"/><stop offset="100%" stop-color="#E9E5FF"/></linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg8)"/>
+  <path d="M72 116c0-36 20-62 48-62s48 26 48 62v64H72z" fill="#4A2D1D"/>
+  <path d="M52 240c6-42 32-64 68-64s62 22 68 64z" fill="#0E8F83"/>
+  <path d="M104 176l16 20 16-20z" fill="#ffffff"/>
+  <rect x="106" y="144" width="28" height="36" rx="14" fill="#D5A07D"/>
+  <ellipse cx="120" cy="108" rx="38" ry="46" fill="#E1AE8B"/>
+  <path d="M82 95c6-20 22-30 38-30s32 10 38 30c-12-11-24-13-38-13s-26 2-38 13z" fill="#4A2D1D"/>
+  <circle cx="104" cy="107" r="2.7" fill="#0B1F3A"/><circle cx="136" cy="107" r="2.7" fill="#0B1F3A"/>
+  <path d="M108 126c7 6 17 6 24 0" fill="none" stroke="#9B5B3F" stroke-width="3" stroke-linecap="round"/>
+</svg>

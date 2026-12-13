@@ -1,0 +1,28 @@
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables (keep .env.example)
+.env
+*.env.local
+
+# Local runtime data & uploads
+backend/local_pg/data/
+backend/uploads/
+
+# Build & Hardhat outputs
+frontend/dist/
+contracts/artifacts/
+contracts/cache/
+
+# Logs & tool metadata
+*.log
+.oxcode-memory/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Portrait of Priya Sharma">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EDE9FE"/><stop offset="100%" stop-color="#F6F7FB"/></linearGradient>
+  </defs>
+  <rect width="240" height="240" fill="url(#bg5)"/>
+  <path d="M72 118c0-38 20-66 48-66s48 28 48 66v62H72z" fill="#231D29"/>
+  <path d="M52 240c6-42 32-64 68-64s62 22 68 64z" fill="#1E3A5F"/>
+  <path d="M98 176c14 14 30 14 44 0" fill="#F8FAFC"/>
+  <rect x="106" y="144" width="28" height="36" rx="14" fill="#C48966"/>
+  <ellipse cx="120" cy="108" rx="38" ry="46" fill="#D29874"/>
+  <path d="M82 95c6-20 22-30 38-30s32 10 38 30c-10-10-22-14-38-14s-28 4-38 14z" fill="#231D29"/>
+  <circle cx="104" cy="107" r="2.7" fill="#0B1F3A"/><circle cx="136" cy="107" r="2.7" fill="#0B1F3A"/>
+  <path d="M108 126c7 6 17 6 24 0" fill="none" stroke="#87482E" stroke-width="3" stroke-linecap="round"/>
+</svg>
