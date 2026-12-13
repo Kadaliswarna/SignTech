@@ -50,14 +50,30 @@ def main() -> None:
             print("Applied schema.sql")
 
         migrations = sorted((ROOT / "migrations").glob("*.sql"))
+        has_institution_profiles = bool(
+            conn.execute(
+                "select 1 from information_schema.tables where table_schema='public' and table_name='institution_profiles'"
+            ).fetchone()
+        )
+        legacy_skip = {
+            "002_storage.sql",
+            "003_reset_notify.sql",
+            "004_marketplace.sql",
+            "005_demo_educators.sql",
+            "006_demo_jobs.sql",
+            "011_job_filters_statuses.sql",
+        }
         for mig in migrations:
             if mig.name in applied:
                 continue
-            if mig.name == "002_storage.sql":
-                if conn.execute("select 1 from information_schema.tables where table_schema='public' and table_name='files'").fetchone():
-                    conn.execute("insert into _schema_migrations (filename) values (%s) on conflict do nothing", (mig.name,))
-                    continue
-            conn.execute(clean_sql(mig.read_text(encoding="utf-8")))
+            if not has_institution_profiles and mig.name in legacy_skip:
+                conn.execute("insert into _schema_migrations (filename) values (%s) on conflict do nothing", (mig.name,))
+                continue
+            sql_text = clean_sql(mig.read_text(encoding="utf-8"))
+            if not has_institution_profiles and mig.name == "007_auth_profiles.sql":
+                sql_text = re.sub(r"alter\s+table\s+institution_profiles\b.*?;", "", sql_text, flags=re.I | re.S)
+                sql_text = re.sub(r"insert\s+into\s+institution_profiles\b.*?;", "", sql_text, flags=re.I | re.S)
+            conn.execute(sql_text)
             conn.execute("insert into _schema_migrations (filename) values (%s) on conflict do nothing", (mig.name,))
             print(f"Applied {mig.name}")
 
