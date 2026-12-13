@@ -1,6 +1,11 @@
 # SignTeach
 
-Inclusive teaching platform: React + Tailwind frontend, FastAPI backend, Supabase (Postgres + Storage), WebRTC classroom.
+Inclusive online school platform for Deaf and hard-of-hearing students taught in Indian Sign Language (React + Tailwind frontend, FastAPI backend, PostgreSQL, WebRTC classroom).
+
+## One-Click Free Deploy (Render)
+Click below to deploy the full app (Frontend + FastAPI Backend + PostgreSQL) using [`render.yaml`](render.yaml):
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Kadaliswarna/SignTech)
 
 ## Run locally
 1. Supabase: create a project, run `backend/schema.sql` then `backend/migrations/002_storage.sql` in the SQL editor.

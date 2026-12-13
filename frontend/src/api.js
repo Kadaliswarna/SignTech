@@ -1,4 +1,13 @@
-const API_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '')
+const _envBase = (import.meta.env.VITE_API_URL || '').trim().replace(/\/$/, '')
+const _originFallback =
+  typeof window !== 'undefined' &&
+  !['localhost', '127.0.0.1'].includes(window.location.hostname)
+    ? window.location.origin
+    : 'http://localhost:8000'
+const API_BASE = (_envBase
+  ? (_envBase.startsWith('http') ? _envBase : `https://${_envBase}`)
+  : _originFallback
+).replace(/\/$/, '')
 
 export const wsUrl = (path) => API_BASE.replace(/^http/, 'ws') + path
 

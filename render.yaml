@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: signteach
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: signteach-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAILS
+        value: admin@signteach.example
+      - key: APP_ENV
+        value: dev
+
+databases:
+  - name: signteach-db
+    plan: free
+    databaseName: signteach
+    postgresMajorVersion: "16"

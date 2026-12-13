@@ -1,0 +1,25 @@
+# Stage 1: Build Vite React frontend
+FROM node:20-slim AS frontend-build
+WORKDIR /app/frontend
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+# Stage 2: FastAPI backend + static frontend runtime
+FROM python:3.12-slim
+WORKDIR /app/backend
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    FRONTEND_DIST_DIR=/app/frontend/dist
+
+COPY backend/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY backend/ ./
+COPY --from=frontend-build /app/frontend/dist /app/frontend/dist
+
+EXPOSE 8005
+
+CMD ["sh", "-c", "python init_local_db.py && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8005} --proxy-headers --forwarded-allow-ips='*'"]

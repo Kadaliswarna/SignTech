@@ -12,7 +12,11 @@ load_dotenv()
 JWT_SECRET = os.environ["JWT_SECRET"]
 JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "720"))
 JWT_REMEMBER_MINUTES = int(os.getenv("JWT_REMEMBER_MINUTES", "10080"))  # 7 days
-FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
+_default_origin = (
+    os.getenv("RENDER_EXTERNAL_URL")
+    or (f"https://{os.getenv('RAILWAY_PUBLIC_DOMAIN')}" if os.getenv("RAILWAY_PUBLIC_DOMAIN") else "http://localhost:5173")
+)
+FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN") or _default_origin
 
 pool = ConnectionPool(
     os.environ["DATABASE_URL"],

@@ -1,0 +1,14 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.env
+frontend/dist
+backend/local_pg/data
+backend/uploads
+contracts/artifacts
+contracts/cache
+.git
+.oxcode-memory
+.railway
+.netlify

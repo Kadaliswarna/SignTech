@@ -11,7 +11,11 @@ SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
 _KEY = os.getenv("SUPABASE_SERVICE_KEY", "")
 _H = {"Authorization": f"Bearer {_KEY}", "apikey": _KEY}
 
-BACKEND_PUBLIC_URL = os.getenv("BACKEND_PUBLIC_URL", "http://localhost:8005").rstrip("/")
+BACKEND_PUBLIC_URL = (
+    os.getenv("BACKEND_PUBLIC_URL")
+    or os.getenv("RENDER_EXTERNAL_URL")
+    or (f"https://{os.getenv('RAILWAY_PUBLIC_DOMAIN')}" if os.getenv("RAILWAY_PUBLIC_DOMAIN") else "http://localhost:8005")
+).rstrip("/")
 UPLOAD_ROOT = Path(__file__).resolve().parent.parent / "uploads"
 
 

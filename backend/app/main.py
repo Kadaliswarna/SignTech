@@ -714,7 +714,7 @@ import re
 
 from . import storage
 
-ADMIN_EMAILS = {e.strip().lower() for e in os.getenv("ADMIN_EMAILS", "").split(",") if e.strip()}
+ADMIN_EMAILS = {e.strip().lower() for e in (os.getenv("ADMIN_EMAILS") or "admin@signteach.example").split(",") if e.strip()}
 _ANY = ("student", "educator", "institution", "parent")
 _MEDIA = {"application/pdf", "video/mp4", "video/webm", "image/png", "image/jpeg"}
 # kind -> (bucket, allowed content types, max MB, roles allowed to upload)
@@ -1367,3 +1367,23 @@ from .sections_routes import router as sections_router  # noqa: E402
 app.include_router(school_router)
 app.include_router(admissions_router)
 app.include_router(sections_router)
+
+from pathlib import Path as _Path  # noqa: E402
+
+_DIST_DIR = _Path(os.getenv("FRONTEND_DIST_DIR") or (_Path(__file__).resolve().parent.parent.parent / "frontend" / "dist")).resolve()
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def _serve_spa(full_path: str, request: Request):
+    index_file = _DIST_DIR / "index.html"
+    if not index_file.is_file():
+        raise HTTPException(404, "Not found")
+    clean = full_path.lstrip("/")
+    if clean:
+        candidate = (_DIST_DIR / clean).resolve()
+        if (_DIST_DIR == candidate.parent or _DIST_DIR in candidate.parents) and candidate.is_file():
+            return FileResponse(candidate)
+    accept = request.headers.get("accept", "")
+    if "text/html" in accept and not clean.startswith(("files/", "ws/", "api/")):
+        return FileResponse(index_file)
+    raise HTTPException(404, "Not found")
